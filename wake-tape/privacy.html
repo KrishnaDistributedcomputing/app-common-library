@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wake Tape Privacy Policy</title>
+  <meta name="description" content="Wake Tape keeps your playlist, alarm and streak on your iPhone. It has no accounts, ads or analytics. YouTube playback uses the official YouTube player." />
+  <meta name="theme-color" content="#062f65" />
+  <style>
+    :root { --navy:#010c28; --deep:#062f65; --teal:#008286; --teal-dark:#01675a; --gold:#c39f65; --text:#e8eef6; --muted:#b7c3d4; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; background:linear-gradient(180deg,#010c28 0%,#0e152f 100%); color:var(--text); min-height:100vh; line-height:1.65; }
+    a { color:#7fd4d6; }
+    header, main, footer { max-width:42rem; margin:0 auto; padding:0 1.4rem; }
+    header { padding-top:2.4rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { display:flex; align-items:center; gap:0.7rem; text-decoration:none; color:var(--text); font-weight:600; }
+    .brand img { width:28px; height:28px; object-fit:contain; }
+    nav a { margin-left:1.1rem; font-size:0.95rem; text-decoration:none; }
+    nav a[aria-current="page"] { color:var(--text); font-weight:600; }
+    h1 { font-weight:600; font-size:2rem; letter-spacing:-0.02em; margin:2rem 0 0.35rem; }
+    .updated { color:var(--muted); font-size:0.92rem; margin:0 0 1.8rem; }
+    h2 { font-size:1.15rem; color:#7fd4d6; margin:1.8rem 0 0.5rem; font-weight:600; }
+    p, li { color:var(--text); }
+    ul { padding-left:1.2rem; }
+    footer { padding:2.5rem 1.4rem 3.5rem; color:var(--gold); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../index.html"><img src="../assets/krishna-maker-mark-transparent.png" alt="" />Wake Tape</a>
+    <nav aria-label="Documents">
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 6 December 2026</p>
+    <p>Wake Tape is a music app for iPhone. It rings a local alarm, then plays your YouTube links one after another in the official YouTube player after you tap Wake up. It is not a health, medical, sleep or wellness app, and nothing in the app is medical advice.</p>
+
+    <h2>Data and processing</h2>
+    <p>Wake Tape does not collect personal data for Krishna, and it does not send your playlist, alarm, streak or settings to a Wake Tape server. It has no accounts, no advertising, no analytics and no tracking.</p>
+    <p>Local storage is still storage. The app keeps your alarm schedule, YouTube links (address, title and any tags you add), day-vibe choices, streak and XP on your device so the app can work as you left it. A small amount of the same on-device information — the next alarm time, how many tracks are queued, and a flag that you tapped Wake up — is shared with the Wake Tape widget through an App Group on your iPhone (<code>group.com.krishna.waketape</code>). That App Group stays on the device. This information is not sent to Krishna or to any Wake Tape server.</p>
+    <p>The app also remembers, on the device, whether you have finished or skipped the first-run introduction.</p>
+
+    <h2>Alarms and the widget</h2>
+    <p>If you turn on a wake-up alarm, Wake Tape uses Apple’s AlarmKit to schedule a local alarm on your device, with a bundled tone. The app will ask for permission to use alarms. Alarms are created on the device only. You can change or turn off the alarm in the app, and you can revoke alarm permission in iOS Settings.</p>
+    <p>The optional Home Screen widget reads the next alarm time and queued-track count from the on-device App Group described above. It does not use the network.</p>
+
+    <h2>YouTube playback</h2>
+    <p>The only network use in Wake Tape is the official YouTube IFrame Player, which loads in the app after you tap Wake up so your queue can play in the foreground. That player is provided by YouTube (Google). Videos play from the links you add; Wake Tape does not download, extract or background-play YouTube audio, and it does not upload your playlist to a Wake Tape server.</p>
+    <p>When the player loads, YouTube and Google may process data under their own privacy policies. Those policies apply to playback. See <a href="https://www.youtube.com/t/privacy">YouTube’s Privacy Policy</a> and <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>.</p>
+
+    <h2>Purchases, exports and support</h2>
+    <p>Wake Tape has no in-app purchases or subscriptions. There is no export feature. If you contact support through the project’s GitHub Issues page, only the information you choose to include in that issue is visible.</p>
+
+    <h2>Choices and deletion</h2>
+    <p>To remove Wake Tape’s data from your device, delete the app. All on-device data, including the App Group used by the widget, is deleted with it. If your iPhone is backed up, a copy of that data may remain in the backup until you delete the backup or the app data from it.</p>
+    <p>You can revoke alarm permission in iOS Settings. You can also remove YouTube links or turn the alarm off inside the app at any time.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy can be sent by opening an issue at <a href="https://github.com/KrishnaDistributedcomputing/app-common-library/issues">github.com/KrishnaDistributedcomputing/app-common-library/issues</a>.</p>
+  </main>
+  <footer>Made with care by Krishna</footer>
+</body>
+</html>
