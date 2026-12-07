@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amplet Support</title>
+  <meta name="description" content="Support for Amplet: what the app is, how to add the widgets, FAQs, and how to get in touch." />
+  <meta name="theme-color" content="#062f65" />
+  <style>
+    :root { --navy:#010c28; --deep:#062f65; --teal:#008286; --teal-dark:#01675a; --gold:#c39f65; --text:#e8eef6; --muted:#b7c3d4; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; background:linear-gradient(180deg,#010c28 0%,#0e152f 100%); color:var(--text); min-height:100vh; line-height:1.65; }
+    a { color:#7fd4d6; }
+    header, main, footer { max-width:42rem; margin:0 auto; padding:0 1.4rem; }
+    header { padding-top:2.4rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { display:flex; align-items:center; gap:0.7rem; text-decoration:none; color:var(--text); font-weight:600; }
+    .brand img { width:28px; height:28px; object-fit:contain; }
+    nav a { margin-left:1.1rem; font-size:0.95rem; text-decoration:none; }
+    nav a[aria-current="page"] { color:var(--text); font-weight:600; }
+    h1 { font-weight:600; font-size:2rem; letter-spacing:-0.02em; margin:2rem 0 0.35rem; }
+    .updated { color:var(--muted); font-size:0.92rem; margin:0 0 1.8rem; }
+    h2 { font-size:1.15rem; color:#7fd4d6; margin:1.8rem 0 0.5rem; font-weight:600; }
+    h3 { font-size:1rem; margin:1.1rem 0 0.35rem; }
+    ol, ul { padding-left:1.2rem; }
+    footer { padding:2.5rem 1.4rem 3.5rem; color:var(--gold); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../index.html"><img src="../assets/krishna-maker-mark-transparent.png" alt="" />Amplet</a>
+    <nav aria-label="Documents">
+      <a href="privacy.html">Privacy</a>
+      <a href="support.html" aria-current="page">Support</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Support</h1>
+    <p class="updated">Last updated: 7 December 2026</p>
+
+    <h2>What Amplet is</h2>
+    <p>Amplet is a playful battery widget app for iPhone. It shows your iPhone’s own battery level as a percentage or ring, with a little character, themes and funny quotes, in the app and in Home Screen and Lock Screen widgets. It also gives a rough drain estimate and some plain tips. Everything stays on your iPhone. Amplet is not a health or medical app.</p>
+
+    <h2>How to use it</h2>
+    <ol>
+      <li>Open Amplet. The app reads your battery while it is open and saves the latest reading for the widgets.</li>
+      <li>Tap <strong>Make It Yours</strong> to choose a style and a theme. The Settings screen has the same choices, plus the Privacy and About pages.</li>
+      <li><strong>Home Screen widget:</strong> touch and hold an empty spot on the Home Screen, tap the <strong>+</strong> button, search for Amplet, and choose a small or medium widget.</li>
+      <li><strong>Lock Screen widget:</strong> touch and hold the Lock Screen, tap <strong>Customize</strong>, choose the Lock Screen, tap the widget area, and add an Amplet widget.</li>
+    </ol>
+
+    <h2>FAQ</h2>
+    <h3>Why does the widget show an “as of” time?</h3>
+    <p>A widget cannot watch the battery by itself. Amplet reads the battery while the app runs and saves the last reading for the widget. iOS decides when widgets refresh, so the number can lag behind. Opening Amplet asks the widget to update.</p>
+    <h3>Can Amplet show which apps use the most battery?</h3>
+    <p>No. iOS does not let apps see that. Open the iPhone Settings app and tap Battery to see usage by app.</p>
+    <h3>How does the drain estimate work?</h3>
+    <p>Amplet keeps a short history of your battery level on your iPhone, about the last 48 hours, and compares readings over time. It can only take readings while the app is open or iOS lets it run, so the result is an estimate, not a live meter.</p>
+    <h3>Can Amplet change the battery icon in the status bar?</h3>
+    <p>No. iOS does not allow apps to change the status bar.</p>
+    <h3>Does it show my AirPods or Apple Watch battery?</h3>
+    <p>No. Amplet only shows this iPhone’s battery.</p>
+    <h3>Does Amplet collect my data?</h3>
+    <p>No. Amplet collects no data. It has no accounts, ads, analytics, tracking or network calls. See the <a href="privacy.html">Privacy Policy</a>.</p>
+    <h3>How do I reset my badges and history?</h3>
+    <p>Delete the app from your iPhone. Everything Amplet saved is removed with it. Installing it again starts fresh, unless a device backup restores the old data.</p>
+
+    <h2>Contact</h2>
+    <p>Support is provided by Krishna, not by Apple. Open an issue at <a href="https://github.com/KrishnaDistributedcomputing/app-common-library/issues">github.com/KrishnaDistributedcomputing/app-common-library/issues</a>.</p>
+  </main>
+  <footer>Made with care by Krishna</footer>
+</body>
+</html>
