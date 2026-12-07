@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wake Tape Support</title>
-  <meta name="description" content="Support for Wake Tape: what the app is, how to use it, FAQs, and how to get in touch." />
+  <title>Wake Tape Help and Support</title>
+  <meta name="description" content="Help guide for Wake Tape: getting started, alarms, YouTube links, the morning queue, the widget, privacy, and troubleshooting." />
   <meta name="theme-color" content="#062f65" />
   <style>
     :root { --navy:#010c28; --deep:#062f65; --teal:#008286; --teal-dark:#01675a; --gold:#c39f65; --text:#e8eef6; --muted:#b7c3d4; }
@@ -18,10 +18,14 @@
     nav a { margin-left:1.1rem; font-size:0.95rem; text-decoration:none; }
     nav a[aria-current="page"] { color:var(--text); font-weight:600; }
     h1 { font-weight:600; font-size:2rem; letter-spacing:-0.02em; margin:2rem 0 0.35rem; }
-    .updated { color:var(--muted); font-size:0.92rem; margin:0 0 1.8rem; }
-    h2 { font-size:1.15rem; color:#7fd4d6; margin:1.8rem 0 0.5rem; font-weight:600; }
+    .updated { color:var(--muted); font-size:0.92rem; margin:0 0 1.4rem; }
+    h2 { font-size:1.15rem; color:#7fd4d6; margin:1.8rem 0 0.5rem; font-weight:600; scroll-margin-top:1.2rem; }
     h3 { font-size:1rem; margin:1.1rem 0 0.35rem; }
     ol, ul { padding-left:1.2rem; }
+    .toc { background:rgba(14,21,47,0.72); border:1px solid rgba(0,130,134,0.45); border-radius:12px; padding:1rem 1.2rem 1.1rem; margin:0 0 1.8rem; }
+    .toc p { margin:0 0 0.45rem; font-weight:600; }
+    .toc ol { margin:0; }
+    .toc a { text-decoration:none; }
     footer { padding:2.5rem 1.4rem 3.5rem; color:var(--gold); font-size:0.9rem; }
   </style>
 </head>
@@ -34,31 +38,90 @@
     </nav>
   </header>
   <main>
-    <h1>Support</h1>
+    <h1>Help and Support</h1>
     <p class="updated">Last updated: 6 December 2026</p>
 
-    <h2>What Wake Tape is</h2>
-    <p>Wake Tape is a music app for iPhone. You build a morning queue from your own YouTube links, set a wake-up alarm, and — after you tap Wake up — the official YouTube player plays those links one after another in the app. A Home Screen widget can show the next alarm and how many tracks are queued. Everything you save stays on your iPhone. Wake Tape is not a health, medical, sleep or wellness app, and it is not medical advice.</p>
+    <p>Wake Tape is a music app for iPhone. You build a morning queue from your own YouTube links, set a wake-up alarm, and — after you tap Wake up — the official YouTube player plays those links one after another in the app. Everything you save stays on your iPhone. Wake Tape is not a health, medical, sleep or wellness app, and it is not medical advice.</p>
 
-    <h2>How to use it</h2>
-    <ol>
-      <li>Add YouTube links in <strong>Playlist</strong>. You can paste a youtube.com, youtu.be or Shorts link.</li>
-      <li>In <strong>Settings</strong>, set a time, choose the days it should repeat, and turn the wake-up alarm on. Allow alarms when iPhone asks.</li>
-      <li>When the alarm rings, tap <strong>Wake up</strong>. Your queue starts in the official YouTube player, in the app, while the app is in the foreground.</li>
-      <li>Optionally add the Wake Tape widget to your Home Screen to see the next alarm and how many tracks are queued.</li>
-    </ol>
+    <nav class="toc" aria-label="Help guide">
+      <p>In this guide</p>
+      <ol>
+        <li><a href="#getting-started">Getting started</a></li>
+        <li><a href="#alarm-permission">Allowing alarm permission</a></li>
+        <li><a href="#setting-an-alarm">Setting an alarm</a></li>
+        <li><a href="#adding-links">Adding YouTube links</a></li>
+        <li><a href="#morning-queue">The morning queue</a></li>
+        <li><a href="#when-the-alarm-rings">When the alarm rings</a></li>
+        <li><a href="#videos-wont-play">If a video will not play</a></li>
+        <li><a href="#streak">Streak and XP</a></li>
+        <li><a href="#widget">The Home Screen widget</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
 
-    <h2>FAQ</h2>
-    <h3>Does Wake Tape collect my data?</h3>
-    <p>Wake Tape does not collect data for Krishna, and it has no accounts, ads, analytics or tracking. Your playlist, alarm and streak stay on your device, and a small amount of that information is shared only with the Wake Tape widget on the same iPhone. Playing a song uses the official YouTube player, and YouTube (Google) may process data under their own privacy policies. See the <a href="privacy.html">Privacy Policy</a>.</p>
+    <h2 id="getting-started">Getting started</h2>
+    <p>The first time you open Wake Tape, a short introduction walks you through three steps: what the app does, adding a first YouTube link, and setting an alarm. You can skip any of these and finish later in Playlist and Settings.</p>
+    <p>The Today tab shows your next alarm, today’s queue, and your streak. Playlist is where you add, reorder or delete links. Settings is where you set the alarm, read a short privacy note, and find Help and About.</p>
+
+    <h2 id="alarm-permission">Allowing alarm permission</h2>
+    <p>Wake Tape uses AlarmKit so the alarm can ring at the time you choose, even when your iPhone is silenced. The first time you save an alarm, iPhone asks for permission.</p>
+    <p>If you decline, the app explains that you can allow alarms later in the iPhone Settings app. After you turn the permission on there, open Wake Tape and tap <strong>Save alarm</strong> again.</p>
+
+    <h2 id="setting-an-alarm">Setting an alarm</h2>
+    <p>In Settings, choose a time, turn the wake-up alarm on, and select the days it should repeat. Then tap <strong>Save alarm</strong>.</p>
+    <p>If you select one or more days, the alarm repeats on those days. If you leave every day unselected, it is a one-off alarm at the next occurrence of that time.</p>
+    <p>The alarm uses a bundled tone, so it can ring in Silent Mode. You can also change the alarm from the Today tab.</p>
+
+    <h2 id="adding-links">Adding YouTube links</h2>
+    <p>Open Playlist and tap the add button. You can paste a link and, if you like, give it a title. Wake Tape stores the link only; it does not download or extract audio.</p>
+    <p>These formats work:</p>
+    <ul>
+      <li>youtube.com or www.youtube.com watch links, including extra parameters such as a playlist or a start time</li>
+      <li>youtu.be short links, including a share code such as <code>?si=</code></li>
+      <li>m.youtube.com and music.youtube.com watch links</li>
+      <li>Shorts, Live, embed and youtube-nocookie links</li>
+      <li>A share message that includes a YouTube link, such as a title followed by a youtu.be URL. The app uses the first YouTube link in the text.</li>
+    </ul>
+    <p>You can add links during the introduction, or later in Playlist. You can reorder or delete them at any time.</p>
+
+    <h2 id="morning-queue">The morning queue</h2>
+    <p>Today’s queue is your playlist in the order you set, with a different track leading each day. The rest follow in order, then wrap around to the start. The Today tab marks the first song as “Up first.”</p>
+    <p>A Home Screen widget can also show how many tracks are waiting. You need at least one link in Playlist for the queue to play after you wake.</p>
+
+    <h2 id="when-the-alarm-rings">When the alarm rings</h2>
+    <p>When the alarm rings, tap <strong>Wake up</strong> — not only Stop. That opens the wake screen and starts today’s queue in the official YouTube player inside the app, one song after another, while the app is in the foreground.</p>
+    <p>Your iPhone needs to be unlocked and online so the official player can load. Wake Tape does not play YouTube audio in the background, when the phone is locked, or after you leave the app. It does not download or extract YouTube audio.</p>
+    <p>On the wake screen you can skip a song or tap <strong>I’m up</strong> when you are done.</p>
+
+    <h2 id="videos-wont-play">If a video will not play</h2>
+    <p>Some YouTube videos cannot be played in an official embedded player, usually because the owner has blocked embedding. Wake Tape shows a short message and an <strong>Open in YouTube</strong> button, which opens that video in YouTube.</p>
+    <p>If the player itself cannot load, check your connection and use <strong>Try again</strong>. If your iPhone holds back autoplay, tap play in the player.</p>
+
+    <h2 id="streak">Streak and XP</h2>
+    <p>When the wake screen opens, Wake Tape records that you woke today (once per day) and adds 10 XP. The Today tab shows your current streak — consecutive days ending today or yesterday — and your XP. Your streak and XP stay on this iPhone. There are no accounts or leaderboards.</p>
+
+    <h2 id="widget">The Home Screen widget</h2>
+    <p>Add the Wake Tape widget from the widget gallery. It is called “Next wake-up,” and it shows your next alarm time and how many tracks are queued. It is available as a small Home Screen widget and as a rectangular Lock Screen widget.</p>
+    <p>The widget updates when you save an alarm or change your playlist, and it also refreshes on its own around the next alarm time.</p>
+
+    <h2 id="privacy">Privacy</h2>
+    <p>Everything you save — your playlist, alarm and streak — stays on this iPhone. Wake Tape has no accounts, ads, analytics or tracking. A small amount of information (the next alarm and the queued-track count) is shared only with the Wake Tape widget on the same iPhone.</p>
+    <p>The only network use is the official YouTube player when you play a song. YouTube (Google) may process data for that session under their own policies. See the <a href="privacy.html">Privacy Policy</a>.</p>
+    <p>To remove Wake Tape’s data from your device, delete the app.</p>
+
+    <h2 id="troubleshooting">Troubleshooting</h2>
+    <h3>There was no sound</h3>
+    <p>The alarm uses a bundled tone and can ring in Silent Mode. Check the volume, and check whether a Focus setting is silencing alerts. After you tap Wake up, the song plays through the official YouTube player, so the media volume needs to be audible and the phone needs a connection.</p>
     <h3>The alarm did not ring</h3>
-    <p>Wake Tape needs permission to use alarms (AlarmKit). If you declined the prompt, turn the permission on in iOS Settings, then open Wake Tape and save the alarm again. The alarm uses a bundled tone, so it can ring in Silent Mode.</p>
-    <h3>Why didn’t my playlist start by itself?</h3>
-    <p>The YouTube queue starts only after you tap <strong>Wake up</strong> on the alarm, and only while Wake Tape is in the foreground. The app does not play YouTube audio in the background or when the phone is locked.</p>
-    <h3>How do I remove my data?</h3>
-    <p>Delete the app from your iPhone. All on-device data is removed with it. Installing the app again starts you from the beginning, unless a device backup restores the old data.</p>
+    <p>Confirm that alarm permission is on in the iPhone Settings app, that the wake-up alarm is turned on, and that you tapped Save alarm. If you chose repeat days, check that today is one of them. Then save the alarm once more.</p>
+    <h3>The music did not start</h3>
+    <p>Tap <strong>Wake up</strong> on the alarm, not only Stop. Unlock your iPhone and stay in the app; the queue plays only in the foreground. You also need a network connection. If a song still will not play, the owner may have blocked embedding — use <strong>Open in YouTube</strong>.</p>
+    <h3>The widget is not updating</h3>
+    <p>Save the alarm or add a song so the widget can refresh. You can also remove the widget and add it again. If no alarm is coming up, the widget shows “No alarm.”</p>
 
-    <h2>Contact</h2>
+    <h2 id="contact">Contact</h2>
     <p>Support is provided by Krishna, not by Apple. Open an issue at <a href="https://github.com/KrishnaDistributedcomputing/app-common-library/issues">github.com/KrishnaDistributedcomputing/app-common-library/issues</a>.</p>
   </main>
   <footer>Made with care by Krishna</footer>
