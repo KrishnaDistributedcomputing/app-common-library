@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mitate Privacy Policy</title>
+  <meta name="description" content="Mitate: Everyday Art makes art on your device. It collects no data, has no accounts, ads, analytics or tracking, and saves your art only on your device and, when you choose, to Photos." />
+  <meta name="theme-color" content="#062f65" />
+  <style>
+    :root { --navy:#010c28; --deep:#062f65; --teal:#008286; --teal-dark:#01675a; --gold:#c39f65; --text:#e8eef6; --muted:#b7c3d4; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; background:linear-gradient(180deg,#010c28 0%,#0e152f 100%); color:var(--text); min-height:100vh; line-height:1.65; }
+    a { color:#7fd4d6; }
+    header, main, footer { max-width:42rem; margin:0 auto; padding:0 1.4rem; }
+    header { padding-top:2.4rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { display:flex; align-items:center; gap:0.7rem; text-decoration:none; color:var(--text); font-weight:600; }
+    .brand img { width:28px; height:28px; object-fit:contain; }
+    nav a { margin-left:1.1rem; font-size:0.95rem; text-decoration:none; }
+    nav a[aria-current="page"] { color:var(--text); font-weight:600; }
+    h1 { font-weight:600; font-size:2rem; letter-spacing:-0.02em; margin:2rem 0 0.35rem; }
+    .updated { color:var(--muted); font-size:0.92rem; margin:0 0 1.8rem; }
+    h2 { font-size:1.15rem; color:#7fd4d6; margin:1.8rem 0 0.5rem; font-weight:600; }
+    p, li { color:var(--text); }
+    ol, ul { padding-left:1.2rem; }
+    footer { padding:2.5rem 1.4rem 3.5rem; color:var(--gold); font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../index.html"><img src="../assets/krishna-maker-mark-transparent.png" alt="" />Mitate</a>
+    <nav aria-label="Documents">
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 14 December 2026</p>
+    <p>Mitate: Everyday Art turns photos of everyday objects into artwork, stories and pretend movie posters on your iPhone or iPad. This policy explains what the app handles and where it goes.</p>
+
+    <h2>Data and processing</h2>
+    <p>Mitate collects no personal data. It has no accounts, no advertising, no analytics and no tracking, and it does not send your photos, artwork or stories to Krishna or to any server.</p>
+    <p>All of the work happens on your device: lifting the object out of the photo (Apple’s Vision framework), the art styles (Core Image and on-device Core ML models), and, on devices that support Apple Intelligence, the short stories and poster titles (Apple’s on-device Foundation Models). If Apple Intelligence is not available, Mitate uses built-in templates instead.</p>
+    <p>Mitate saves your Finds (the source photo, the artwork, the object name, the story, your edits and poster text) in the app’s own storage on your device, so you can open them again. They stay there until you delete them or delete the app.</p>
+
+    <h2>Camera and photos</h2>
+    <ul>
+      <li><strong>Camera:</strong> used to take the picture you turn into art, and to show your artwork on your wall in augmented reality. The live camera feed is not recorded or uploaded.</li>
+      <li><strong>Choosing photos:</strong> when you import a photo, you pick it with the system photo picker. Mitate only receives the photos you pick, and it cannot browse your library.</li>
+      <li><strong>Saving to Photos:</strong> when you tap Save, Mitate adds the finished picture to your photo library. It asks only for permission to add photos, not to read them.</li>
+    </ul>
+
+    <h2>Place names (optional, off by default)</h2>
+    <p>If you turn on “Add place names to Finds”, Mitate asks for your location when you capture a Find and uses Apple’s geocoding service to turn it into a neighbourhood name. Only that name is saved with the Find on your device. Your coordinates are not stored by Mitate or sent to Krishna. Apple handles the geocoding request under Apple’s privacy policy. You can turn this off in About at any time, or turn off Location Services for Mitate in Settings.</p>
+
+    <h2>Sharing and exports</h2>
+    <p>Mitate shares only when you ask it to: Save to Photos, the system Share sheet, wallpapers and watch faces saved to Photos, or opening Instagram with pictures you have just saved. What you share after that is between you and the app or person you share with.</p>
+
+    <h2>Purchases and support</h2>
+    <p>Mitate is free and has no in-app purchases or subscriptions. If you contact support through GitHub Issues, only the information you choose to include in that issue is visible.</p>
+
+    <h2>Choices and deletion</h2>
+    <p>You can delete any Find inside the app. To remove everything Mitate saved, delete the app. Pictures you saved to Photos stay in Photos until you delete them there. If your device is backed up, a copy of the app’s data may remain in the backup until you delete the backup or the app data from it.</p>
+    <p>You can change camera, photo and location access at any time in the Settings app.</p>
+
+    <h2>Children</h2>
+    <p>Mitate is not directed at children under 13 and does not knowingly collect any data from anyone.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy can be sent by opening an issue at <a href="https://github.com/KrishnaDistributedcomputing/app-common-library/issues">github.com/KrishnaDistributedcomputing/app-common-library/issues</a>.</p>
+  </main>
+  <footer>Made with care by Krishna</footer>
+</body>
+</html>
