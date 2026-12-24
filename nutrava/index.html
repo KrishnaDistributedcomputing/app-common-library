@@ -354,6 +354,97 @@
       margin-right: 0.45rem;
       vertical-align: middle;
     }
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1.5rem;
+    }
+    .step {
+      display: grid;
+      gap: 1.15rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.15rem 1.15rem 1.25rem;
+    }
+    @media (min-width: 720px) {
+      .step {
+        grid-template-columns: minmax(0, 1fr) min(200px, 34%);
+        gap: 1.5rem;
+        padding: 1.35rem 1.5rem;
+      }
+      .step:nth-child(even) {
+        grid-template-columns: min(200px, 34%) minmax(0, 1fr);
+      }
+      .step:nth-child(even) .step-copy { order: 2; }
+      .step:nth-child(even) .step-phone { order: 1; }
+    }
+    .step-copy { text-align: left; }
+    .step-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem 0.7rem;
+      margin-bottom: 0.55rem;
+    }
+    .step-top h3 { flex: 1 1 10rem; min-width: 0; }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .step-icon {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 130, 134, 0.12);
+      color: var(--teal-dark);
+      flex-shrink: 0;
+    }
+    @media (prefers-color-scheme: dark) {
+      .step-icon { color: #7fd4d6; background: rgba(0, 130, 134, 0.22); }
+    }
+    .step h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 36rem;
+    }
+    .step-phone {
+      justify-self: center;
+      width: min(180px, 52vw);
+      background: #0b1528;
+      border-radius: 24px;
+      padding: 8px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin: 0;
+    }
+    .step-phone img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      background: #fff;
+    }
   </style>
 </head>
 <body>
@@ -465,15 +556,151 @@
         </div>
       </section>
 
+      <section aria-labelledby="how-title" id="how-it-works">
+        <div class="section-head">
+          <h2 id="how-title"><span class="en">How it works</span><span class="fr">Comment ça fonctionne</span></h2>
+          <p class="en">Seven simple steps. Everything stays on your iPhone.</p>
+          <p class="fr">Sept étapes simples. Tout reste sur votre iPhone.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-copy">
+              <div class="step-top">
+                <span class="step-num" aria-hidden="true">1</span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 6-6 8-6s6.5 2 8 6"/></svg>
+                </span>
+                <h3 class="en">Set up your profile and goal</h3>
+                <h3 class="fr">Configurez votre profil et votre objectif</h3>
+              </div>
+              <p class="en">Private on your iPhone — no account, no sign-in.</p>
+              <p class="fr">Privé sur votre iPhone — aucun compte, aucune connexion.</p>
+            </div>
+            <figure class="step-phone">
+              <img src="assets/shot-settings.webp" width="410" height="841" loading="eager" alt="Nutrava Settings screen for profile and goals" />
+            </figure>
+          </li>
+          <li class="step">
+            <div class="step-copy">
+              <div class="step-top">
+                <span class="step-num" aria-hidden="true">2</span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/><path d="M9 12h6"/></svg>
+                </span>
+                <h3 class="en">Log food your way</h3>
+                <h3 class="fr">Notez vos repas à votre façon</h3>
+              </div>
+              <p class="en">Search, barcode, photo, or on-device voice — processed on this iPhone.</p>
+              <p class="fr">Recherche, code-barres, photo ou voix sur l’appareil — traité sur cet iPhone.</p>
+            </div>
+            <figure class="step-phone">
+              <img src="assets/shot-add-food.webp" width="410" height="841" loading="eager" alt="Nutrava Add Food screen with search, barcode, photo, and voice" />
+            </figure>
+          </li>
+          <li class="step">
+            <div class="step-copy">
+              <div class="step-top">
+                <span class="step-num" aria-hidden="true">3</span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </span>
+                <h3 class="en">See today at a glance</h3>
+                <h3 class="fr">Voyez la journée d’un coup d’œil</h3>
+              </div>
+              <p class="en">Calories, macros, and water — clear and calm on the Today tab.</p>
+              <p class="fr">Calories, macros et eau — clairs et calmes dans l’onglet Aujourd’hui.</p>
+            </div>
+            <figure class="step-phone">
+              <img src="assets/shot-today.webp" width="410" height="841" loading="eager" alt="Nutrava Today tab with calories, macros, and water" />
+            </figure>
+          </li>
+          <li class="step">
+            <div class="step-copy">
+              <div class="step-top">
+                <span class="step-num" aria-hidden="true">4</span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18V6M10 18V10M16 18V8M20 18H3"/></svg>
+                </span>
+                <h3 class="en">Track steps and workouts</h3>
+                <h3 class="fr">Suivez pas et entraînements</h3>
+              </div>
+              <p class="en">Movement stays on device, with optional Apple Health for steps and workouts.</p>
+              <p class="fr">Le mouvement reste sur l’appareil, avec Apple Santé en option pour les pas et les entraînements.</p>
+            </div>
+            <figure class="step-phone">
+              <img src="assets/shot-progress.webp" width="410" height="841" loading="eager" alt="Nutrava Progress tab showing steps and workout tracking" />
+            </figure>
+          </li>
+          <li class="step">
+            <div class="step-copy">
+              <div class="step-top">
+                <span class="step-num" aria-hidden="true">5</span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v4H5zM7 8v12M17 8v12M5 20h14"/></svg>
+                </span>
+                <h3 class="en">Plan, cook, and shop</h3>
+                <h3 class="fr">Planifiez, cuisinez et faites l’épicerie</h3>
+              </div>
+              <p class="en">Meal plans, saved recipes you can share, and grocery lists — offline.</p>
+              <p class="fr">Plans de repas, recettes enregistrées à partager, et listes d’épicerie — hors ligne.</p>
+            </div>
+            <figure class="step-phone">
+              <img src="assets/shot-plan.webp" width="410" height="841" loading="eager" alt="Nutrava Plan tab with meal planning and groceries" />
+            </figure>
+          </li>
+          <li class="step">
+            <div class="step-copy">
+              <div class="step-top">
+                <span class="step-num" aria-hidden="true">6</span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 4.5L19 8.2l-3.5 3.4.8 4.9L12 14.8 7.7 16.5l.8-4.9L5 8.2l4.8-.7L12 3z"/></svg>
+                </span>
+                <h3 class="en">Earn XP, streaks, and badges</h3>
+                <h3 class="fr">Gagnez de l’XP, des séries et des badges</h3>
+              </div>
+              <p class="en">Optional challenges keep habits playful — switch them off anytime.</p>
+              <p class="fr">Des défis optionnels rendent les habitudes ludiques — désactivez-les quand vous voulez.</p>
+            </div>
+            <figure class="step-phone">
+              <img src="assets/shot-challenges.webp" width="410" height="841" loading="eager" alt="Nutrava Challenges tab with XP, streaks, and badges" />
+            </figure>
+          </li>
+          <li class="step">
+            <div class="step-copy">
+              <div class="step-top">
+                <span class="step-num" aria-hidden="true">7</span>
+                <span class="step-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg>
+                </span>
+                <h3 class="en">Review progress and export</h3>
+                <h3 class="fr">Consultez vos progrès et exportez</h3>
+              </div>
+              <p class="en">Charts on Progress, then PDF or CSV when you choose — still offline.</p>
+              <p class="fr">Graphiques dans Progrès, puis PDF ou CSV quand vous le voulez — toujours hors ligne.</p>
+            </div>
+            <figure class="step-phone">
+              <img src="assets/shot-progress.webp" width="410" height="841" loading="eager" alt="Nutrava Progress tab with charts and report export" />
+            </figure>
+          </li>
+        </ol>
+        <p class="gallery-note" style="margin-top:1.2rem">
+          <span class="en">Screens from the design prototype; final app may differ.</span>
+          <span class="fr">Captures du prototype de design; l’application finale peut différer.</span>
+        </p>
+      </section>
+
       <section aria-labelledby="shots-title">
         <div class="section-head">
           <h2 id="shots-title"><span class="en">A look inside</span><span class="fr">Un aperçu</span></h2>
-          <p class="en">Today, Diary, Plan, Progress, Challenges, and more.</p>
-          <p class="fr">Aujourd’hui, Journal, Plan, Progrès, Défis, et plus encore.</p>
+          <p class="en">Today, Diary, Plan, Progress, Challenges, Settings, and more.</p>
+          <p class="fr">Aujourd’hui, Journal, Plan, Progrès, Défis, Réglages, et plus encore.</p>
         </div>
         <div class="gallery-scroller" tabindex="0" aria-label="App screenshots">
           <figure class="phone">
             <img src="assets/shot-today.webp" width="410" height="841" loading="lazy" alt="Nutrava Today tab showing the daily summary" />
+          </figure>
+          <figure class="phone">
+            <img src="assets/shot-add-food.webp" width="410" height="841" loading="lazy" alt="Nutrava Add Food screen with search and logging options" />
           </figure>
           <figure class="phone">
             <img src="assets/shot-diary.webp" width="410" height="841" loading="lazy" alt="Nutrava Diary tab with meal entries" />
@@ -482,16 +709,19 @@
             <img src="assets/shot-plan.webp" width="410" height="841" loading="lazy" alt="Nutrava Plan tab with meal planning" />
           </figure>
           <figure class="phone">
+            <img src="assets/shot-recipe.webp" width="410" height="841" loading="lazy" alt="Nutrava recipe detail screen" />
+          </figure>
+          <figure class="phone">
             <img src="assets/shot-progress.webp" width="410" height="841" loading="lazy" alt="Nutrava Progress tab with charts and reports" />
           </figure>
           <figure class="phone">
             <img src="assets/shot-challenges.webp" width="410" height="841" loading="lazy" alt="Nutrava Challenges tab with quests and badges" />
           </figure>
           <figure class="phone">
-            <img src="assets/shot-add-food.webp" width="410" height="841" loading="lazy" alt="Nutrava Add Food screen with search and logging options" />
+            <img src="assets/shot-settings.webp" width="410" height="841" loading="lazy" alt="Nutrava Settings screen" />
           </figure>
           <figure class="phone">
-            <img src="assets/shot-recipe.webp" width="410" height="841" loading="lazy" alt="Nutrava recipe detail screen" />
+            <img src="assets/shot-today-fr-dark.webp" width="410" height="841" loading="lazy" alt="Nutrava Today tab in French dark mode" />
           </figure>
         </div>
         <p class="gallery-note en">Screens from the design prototype; final app may differ.</p>
