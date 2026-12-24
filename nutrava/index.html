@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nutrava: Food &amp; Fitness — Coming soon</title>
+  <meta name="description" content="Nutrava: Food &amp; Fitness — a private, offline nutrition and fitness app for iPhone. Food and fitness, fully on your iPhone. Coming soon to the App Store." />
+  <meta name="theme-color" content="#062f65" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/app-icon-180.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nutrava: Food &amp; Fitness" />
+  <meta property="og:description" content="Food and fitness, fully on your iPhone. Private, offline, free. Coming soon to the App Store." />
+  <meta property="og:url" content="https://krishnadistributedcomputing.github.io/app-common-library/nutrava/" />
+  <meta property="og:image" content="https://krishnadistributedcomputing.github.io/app-common-library/nutrava/assets/app-icon-1024.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Nutrava: Food &amp; Fitness" />
+  <meta name="twitter:description" content="Food and fitness, fully on your iPhone. Private, offline, free. Coming soon to the App Store." />
+  <meta name="twitter:image" content="https://krishnadistributedcomputing.github.io/app-common-library/nutrava/assets/app-icon-1024.png" />
+  <style>
+    :root {
+      --navy: #062f65;
+      --teal: #008286;
+      --teal-dark: #01675a;
+      --gold: #c39f65;
+      --bg: #f4f7fb;
+      --bg-soft: #e8eef6;
+      --surface: #ffffff;
+      --text: #0b1a33;
+      --muted: #44566f;
+      --border: rgba(6, 47, 101, 0.14);
+      --focus: #008286;
+      --shadow: 0 12px 40px rgba(6, 47, 101, 0.08);
+      --hero-glow: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0, 130, 134, 0.18), transparent 60%),
+                   linear-gradient(180deg, #eef4fb 0%, #f4f7fb 45%, #f7fafc 100%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #010c28;
+        --bg-soft: #0a1630;
+        --surface: rgba(6, 47, 101, 0.45);
+        --text: #e8eef6;
+        --muted: #b7c3d4;
+        --border: rgba(0, 130, 134, 0.35);
+        --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+        --hero-glow: radial-gradient(ellipse 70% 55% at 50% -5%, rgba(0, 130, 134, 0.28), transparent 55%),
+                     linear-gradient(180deg, #010c28 0%, #0e152f 100%);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--hero-glow);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--teal); }
+    a:hover { color: var(--teal-dark); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--navy);
+      color: #fff;
+      padding: 0.6rem 1rem;
+      z-index: 100;
+    }
+    .skip:focus { left: 1rem; top: 1rem; }
+    .wrap { width: min(68rem, calc(100% - 2rem)); margin: 0 auto; }
+    header.site {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem 0 0.4rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .brand img { width: 36px; height: 36px; border-radius: 8px; }
+    .toolbar { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .toolbar nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      margin-left: 0.85rem;
+    }
+    .toolbar nav a:hover { color: var(--teal); }
+    .lang {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .lang button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+    }
+    .lang button[aria-pressed="true"] {
+      background: var(--navy);
+      color: #fff;
+    }
+    html[lang="fr"] .en { display: none !important; }
+    html[lang="en"] .fr { display: none !important; }
+    .hero {
+      display: grid;
+      gap: 2rem;
+      padding: 2.2rem 0 2.8rem;
+      text-align: center;
+      justify-items: center;
+    }
+    .hero-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+    @media (prefers-color-scheme: dark) {
+      .hero h1 { color: #e8eef6; }
+    }
+    .tagline {
+      margin: 0;
+      max-width: 32rem;
+      font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+      padding: 0.7rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: default;
+      box-shadow: var(--shadow);
+    }
+    .badge .dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    section { padding: 2.4rem 0; }
+    section + section { border-top: 1px solid var(--border); }
+    .section-head {
+      max-width: 40rem;
+      margin: 0 auto 1.6rem;
+      text-align: center;
+    }
+    .section-head h2 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+    @media (prefers-color-scheme: dark) {
+      .section-head h2 { color: #7fd4d6; }
+    }
+    .section-head p { margin: 0; color: var(--muted); }
+    .features {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .features { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 960px) {
+      .features { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.2rem;
+      text-align: left;
+    }
+    .feature .icon {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 130, 134, 0.12);
+      color: var(--teal-dark);
+      margin-bottom: 0.7rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      .feature .icon { color: #7fd4d6; background: rgba(0, 130, 134, 0.22); }
+    }
+    .feature h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+      font-weight: 650;
+    }
+    .feature p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    .gallery-scroller {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      padding: 0.4rem 0.15rem 1rem;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .phone {
+      flex: 0 0 auto;
+      width: min(220px, 68vw);
+      scroll-snap-align: center;
+      background: #0b1528;
+      border-radius: 28px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .phone img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      background: #fff;
+    }
+    .gallery-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem 1.35rem;
+      max-width: 44rem;
+      margin: 0 auto;
+    }
+    .panel h2 { margin-top: 0; }
+    .panel ul { margin: 0.6rem 0 0; padding-left: 1.15rem; color: var(--muted); }
+    .panel li + li { margin-top: 0.35rem; }
+    .free {
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(6, 47, 101, 0.08), rgba(0, 130, 134, 0.1));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem 1.4rem;
+    }
+    .free h2 { margin: 0 0 0.5rem; color: var(--navy); }
+    @media (prefers-color-scheme: dark) {
+      .free { background: rgba(6, 47, 101, 0.55); }
+      .free h2 { color: #7fd4d6; }
+    }
+    .free p { margin: 0 auto; max-width: 36rem; color: var(--muted); }
+    .audience {
+      display: grid;
+      gap: 0.85rem;
+      max-width: 44rem;
+      margin: 0 auto;
+    }
+    .audience li {
+      list-style: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      color: var(--muted);
+    }
+    .audience { padding: 0; }
+    .faq details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1.05rem;
+      max-width: 44rem;
+      margin: 0 auto 0.7rem;
+    }
+    .faq summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .faq details p { margin: 0.55rem 0 0.15rem; color: var(--muted); }
+    footer.site {
+      margin-top: 1rem;
+      padding: 2.4rem 0 3rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    footer.site .links { margin-bottom: 1rem; }
+    footer.site .links a { margin: 0 0.65rem; text-decoration: none; }
+    footer.site .mark {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 0.55rem;
+    }
+    footer.site .credit { color: var(--gold); font-size: 0.9rem; }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      justify-content: center;
+      margin-top: 1.1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .meta-row span::before {
+      content: "";
+      display: inline-block;
+      width: 0.35rem;
+      height: 0.35rem;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-right: 0.45rem;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">
+    <span class="en">Skip to content</span>
+    <span class="fr">Aller au contenu</span>
+  </a>
+
+  <div class="wrap">
+    <header class="site">
+      <a class="brand" href="index.html">
+        <img src="assets/app-icon-180.png" width="36" height="36" alt="" />
+        <span>Nutrava</span>
+      </a>
+      <div class="toolbar">
+        <nav aria-label="Documents">
+          <a href="privacy.html"><span class="en">Privacy</span><span class="fr">Confidentialité</span></a>
+          <a href="support.html"><span class="en">Support</span><span class="fr">Assistance</span></a>
+        </nav>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-icon" src="assets/app-icon-512.png" width="112" height="112" alt="Nutrava app icon" />
+        <h1 id="hero-title">Nutrava: Food &amp; Fitness</h1>
+        <p class="tagline en">Food and fitness, fully on your iPhone.</p>
+        <p class="tagline fr">Alimentation et activité physique, entièrement sur votre iPhone.</p>
+        <p class="badge" role="status">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="en">Coming soon to the App Store</span>
+          <span class="fr">Bientôt sur l’App Store</span>
+        </p>
+        <p class="meta-row">
+          <span class="en">iPhone 8 and later · iOS 16+</span>
+          <span class="fr">iPhone 8 et plus · iOS 16+</span>
+          <span class="en">English &amp; French</span>
+          <span class="fr">Anglais et français</span>
+          <span class="en">Canada, US &amp; India</span>
+          <span class="fr">Canada, É.-U. et Inde</span>
+        </p>
+      </section>
+
+      <section aria-labelledby="features-title">
+        <div class="section-head">
+          <h2 id="features-title"><span class="en">What Nutrava includes</span><span class="fr">Ce que Nutrava offre</span></h2>
+          <p class="en">Every feature ships free from the first launch. Nothing waits behind a paywall.</p>
+          <p class="fr">Toutes les fonctions sont gratuites dès le premier lancement. Rien n’est derrière un péage.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8h14M7 13h10M9 18h6"/></svg>
+            </div>
+            <h3 class="en">Log food your way</h3>
+            <h3 class="fr">Notez vos repas à votre façon</h3>
+            <p class="en">Search, barcode, meal photo, or on-device voice. Everything is processed on your iPhone.</p>
+            <p class="fr">Recherche, code-barres, photo de repas ou voix sur l’appareil. Tout est traité sur votre iPhone.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+            </div>
+            <h3 class="en">Regional food data</h3>
+            <h3 class="fr">Données alimentaires régionales</h3>
+            <p class="en">Bundled offline catalogues for Canada, the US, and India (USDA, Health Canada CNF, IFCT for India), with vegetarian, eggetarian, vegan, and Jain filters.</p>
+            <p class="fr">Catalogues hors ligne pour le Canada, les É.-U. et l’Inde (USDA, FNC de Santé Canada, IFCT pour l’Inde), avec filtres végétarien, ovo-végétarien, végane et jaïn.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v12H4z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>
+            </div>
+            <h3 class="en">Recipes, plans &amp; groceries</h3>
+            <h3 class="fr">Recettes, plans et épicerie</h3>
+            <p class="en">500 reviewed recipes plus your own. Save, share, plan meals, and build grocery lists.</p>
+            <p class="fr">500 recettes révisées, plus les vôtres. Enregistrez, partagez, planifiez les repas et dressez des listes d’épicerie.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18V6M10 18V10M16 18V8M20 18H3"/></svg>
+            </div>
+            <h3 class="en">Steps, workouts &amp; wellness</h3>
+            <h3 class="fr">Pas, entraînements et bien-être</h3>
+            <p class="en">Track movement and wellness on device. Optional Apple Health read for steps and workouts.</p>
+            <p class="fr">Suivez le mouvement et le bien-être sur l’appareil. Lecture optionnelle d’Apple Santé pour les pas et les entraînements.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 4.5L19 8.2l-3.5 3.4.8 4.9L12 14.8 7.7 16.5l.8-4.9L5 8.2l4.8-.7L12 3z"/></svg>
+            </div>
+            <h3 class="en">Quests, XP &amp; badges</h3>
+            <h3 class="fr">Quêtes, XP et badges</h3>
+            <p class="en">Optional healthy-only challenges with streaks, XP, and 54 badges — switch the whole thing off anytime.</p>
+            <p class="fr">Défis optionnels axés sur les saines habitudes : séries, XP et 54 badges — le tout se désactive en un geste.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a7 7 0 0 1 7 7c0 4-3 7-7 11-4-4-7-7-7-11a7 7 0 0 1 7-7z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </div>
+            <h3 class="en">On-device coach &amp; widget</h3>
+            <h3 class="fr">Coach sur l’appareil et widget</h3>
+            <p class="en">A rules-based coach on every iPhone, with optional Apple Intelligence on eligible devices. Home Screen widget included.</p>
+            <p class="fr">Un coach à règles sur chaque iPhone, avec Apple Intelligence en option sur les appareils admissibles. Widget d’écran d’accueil inclus.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="shots-title">
+        <div class="section-head">
+          <h2 id="shots-title"><span class="en">A look inside</span><span class="fr">Un aperçu</span></h2>
+          <p class="en">Today, Diary, Plan, Progress, Challenges, and more.</p>
+          <p class="fr">Aujourd’hui, Journal, Plan, Progrès, Défis, et plus encore.</p>
+        </div>
+        <div class="gallery-scroller" tabindex="0" aria-label="App screenshots">
+          <figure class="phone">
+            <img src="assets/shot-today.webp" width="410" height="841" loading="lazy" alt="Nutrava Today tab showing the daily summary" />
+          </figure>
+          <figure class="phone">
+            <img src="assets/shot-diary.webp" width="410" height="841" loading="lazy" alt="Nutrava Diary tab with meal entries" />
+          </figure>
+          <figure class="phone">
+            <img src="assets/shot-plan.webp" width="410" height="841" loading="lazy" alt="Nutrava Plan tab with meal planning" />
+          </figure>
+          <figure class="phone">
+            <img src="assets/shot-progress.webp" width="410" height="841" loading="lazy" alt="Nutrava Progress tab with charts and reports" />
+          </figure>
+          <figure class="phone">
+            <img src="assets/shot-challenges.webp" width="410" height="841" loading="lazy" alt="Nutrava Challenges tab with quests and badges" />
+          </figure>
+          <figure class="phone">
+            <img src="assets/shot-add-food.webp" width="410" height="841" loading="lazy" alt="Nutrava Add Food screen with search and logging options" />
+          </figure>
+          <figure class="phone">
+            <img src="assets/shot-recipe.webp" width="410" height="841" loading="lazy" alt="Nutrava recipe detail screen" />
+          </figure>
+        </div>
+        <p class="gallery-note en">Screens from the design prototype; final app may differ.</p>
+        <p class="gallery-note fr">Captures du prototype de design; l’application finale peut différer.</p>
+      </section>
+
+      <section aria-labelledby="privacy-title">
+        <div class="panel">
+          <h2 id="privacy-title"><span class="en">Private by design</span><span class="fr">Privé par conception</span></h2>
+          <p class="en">Nutrava is fully offline. No accounts, no login, no tracking, no ads, no analytics, no third-party SDKs, and no cloud sync. Food, weight, workout, and wellness data stay on your iPhone. You control whether that data is included in Apple’s standard device backup.</p>
+          <p class="fr">Nutrava fonctionne entièrement hors ligne. Aucun compte, aucune connexion, aucun suivi, aucune publicité, aucune analyse, aucun SDK tiers et aucune synchronisation infonuagique. Les données alimentaires, de poids, d’entraînement et de bien-être restent sur votre iPhone. Vous choisissez si elles sont incluses dans la sauvegarde standard d’Apple.</p>
+          <ul>
+            <li class="en">Camera and microphone are processed on device; images are discarded after review.</li>
+            <li class="fr">La caméra et le micro sont traités sur l’appareil; les images sont effacées après révision.</li>
+            <li class="en">Optional Apple Health and Apple Intelligence stay local and are never used for advertising.</li>
+            <li class="fr">Apple Santé et Apple Intelligence optionnels restent locaux et ne servent jamais à la publicité.</li>
+            <li class="en">PDF/CSV exports and recipe sharing happen only when you start them through the iOS share sheet.</li>
+            <li class="fr">Les exportations PDF/CSV et le partage de recettes n’ont lieu que lorsque vous les lancez via la feuille de partage iOS.</li>
+          </ul>
+          <p style="margin:1rem 0 0"><a href="privacy.html"><span class="en">Read the Privacy Policy</span><span class="fr">Lire la politique de confidentialité</span></a></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="free-title">
+        <div class="free">
+          <h2 id="free-title"><span class="en">Free means free</span><span class="fr">Gratuit veut dire gratuit</span></h2>
+          <p class="en">No subscriptions. No in-app purchases. No trials. No locked features. Every tool ships unlocked from day one.</p>
+          <p class="fr">Aucun abonnement. Aucun achat intégré. Aucun essai. Aucune fonction verrouillée. Tous les outils sont débloqués dès le premier jour.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="who-title">
+        <div class="section-head">
+          <h2 id="who-title"><span class="en">Who it’s for</span><span class="fr">À qui s’adresse Nutrava</span></h2>
+        </div>
+        <ul class="audience">
+          <li class="en">Adults (18+) in Canada, the United States, and India who want food and fitness tracking that stays on their iPhone.</li>
+          <li class="fr">Les adultes (18 ans et plus) au Canada, aux États-Unis et en Inde qui veulent un suivi alimentaire et sportif qui reste sur leur iPhone.</li>
+          <li class="en">People who prefer vegetarian, eggetarian, vegan, or Jain diets — and English or French interfaces.</li>
+          <li class="fr">Les personnes qui suivent un régime végétarien, ovo-végétarien, végane ou jaïn — avec une interface en anglais ou en français.</li>
+          <li class="en">Anyone tired of “free” apps that later ask for a subscription.</li>
+          <li class="fr">Quiconque en a assez des applis « gratuites » qui finissent par demander un abonnement.</li>
+        </ul>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <div class="section-head">
+          <h2 id="faq-title"><span class="en">FAQ</span><span class="fr">FAQ</span></h2>
+        </div>
+        <details>
+          <summary><span class="en">Does Nutrava need the internet?</span><span class="fr">Nutrava a-t-il besoin d’Internet?</span></summary>
+          <p class="en">No. The app is built to work fully offline, including food search, logging, recipes, plans, and the rules-based coach.</p>
+          <p class="fr">Non. L’appli est conçue pour fonctionner entièrement hors ligne, y compris la recherche d’aliments, le journal, les recettes, les plans et le coach à règles.</p>
+        </details>
+        <details>
+          <summary><span class="en">Will there be a subscription?</span><span class="fr">Y aura-t-il un abonnement?</span></summary>
+          <p class="en">No. Nutrava has no subscriptions and no in-app purchases.</p>
+          <p class="fr">Non. Nutrava n’a ni abonnement ni achat intégré.</p>
+        </details>
+        <details>
+          <summary><span class="en">Can I turn off streaks, XP, and badges?</span><span class="fr">Puis-je désactiver les séries, l’XP et les badges?</span></summary>
+          <p class="en">Yes. Gamification is optional. You can switch it off completely in settings; your progress is kept if you turn it back on.</p>
+          <p class="fr">Oui. La ludification est optionnelle. Vous pouvez tout désactiver dans les réglages; vos progrès sont conservés si vous la réactivez.</p>
+        </details>
+        <details>
+          <summary><span class="en">Can I hide calorie numbers?</span><span class="fr">Puis-je masquer les calories?</span></summary>
+          <p class="en">Yes. Calorie-hidden mode removes calorie and deficit numbers from Today, Diary, Coach, reports, reminders, the widget, and challenge previews.</p>
+          <p class="fr">Oui. Le mode sans calories retire les chiffres de calories et de déficit d’Aujourd’hui, du Journal, du Coach, des rapports, des rappels, du widget et des aperçus de défis.</p>
+        </details>
+        <details>
+          <summary><span class="en">Which iPhones are supported?</span><span class="fr">Quels iPhone sont pris en charge?</span></summary>
+          <p class="en">iPhone 8 and later, running iOS 16 or newer. Core features do not require Apple Intelligence.</p>
+          <p class="fr">iPhone 8 et plus récents, sous iOS 16 ou plus récent. Les fonctions de base n’exigent pas Apple Intelligence.</p>
+        </details>
+        <p style="text-align:center;margin-top:1.2rem">
+          <a href="support.html"><span class="en">More help on the Support page</span><span class="fr">Plus d’aide sur la page Assistance</span></a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="links">
+        <a href="privacy.html"><span class="en">Privacy</span><span class="fr">Confidentialité</span></a>
+        <a href="support.html"><span class="en">Support</span><span class="fr">Assistance</span></a>
+        <a href="../index.html"><span class="en">All apps</span><span class="fr">Toutes les applis</span></a>
+      </div>
+      <img class="mark" src="../assets/krishna-maker-mark-transparent.png" width="28" height="28" alt="" />
+      <p class="credit">Created by Krishna</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var buttons = document.querySelectorAll(".lang button[data-lang]");
+      var stored = null;
+      try { stored = localStorage.getItem("nutrava-lang"); } catch (e) {}
+      var initial = (stored === "en" || stored === "fr")
+        ? stored
+        : ((navigator.language || "").toLowerCase().indexOf("fr") === 0 ? "fr" : "en");
+
+      function setLang(lang) {
+        root.lang = lang;
+        buttons.forEach(function (btn) {
+          var on = btn.getAttribute("data-lang") === lang;
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        try { localStorage.setItem("nutrava-lang", lang); } catch (e) {}
+        document.title = lang === "fr"
+          ? "Nutrava: Food & Fitness — Bientôt disponible"
+          : "Nutrava: Food & Fitness — Coming soon";
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-lang"));
+        });
+      });
+      setLang(initial);
+    })();
+  </script>
+</body>
+</html>
