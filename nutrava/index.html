@@ -445,6 +445,91 @@
       border-radius: 16px;
       background: #fff;
     }
+    .signatures {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1.15rem;
+    }
+    .signature {
+      display: grid;
+      gap: 1.15rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.15rem 1.15rem 1.25rem;
+    }
+    .signature.text-only {
+      max-width: 44rem;
+      margin: 0 auto;
+      width: 100%;
+    }
+    @media (min-width: 720px) {
+      .signature:not(.text-only) {
+        grid-template-columns: minmax(0, 1fr) min(200px, 34%);
+        gap: 1.5rem;
+        padding: 1.35rem 1.5rem;
+      }
+      .signature:not(.text-only):nth-child(even) {
+        grid-template-columns: min(200px, 34%) minmax(0, 1fr);
+      }
+      .signature:not(.text-only):nth-child(even) .signature-copy { order: 2; }
+      .signature:not(.text-only):nth-child(even) .signature-phone { order: 1; }
+    }
+    .signature-copy { text-align: left; }
+    .signature-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      margin-bottom: 0.55rem;
+    }
+    .signature-top h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-top: 0.2rem;
+    }
+    .signature-icon {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 130, 134, 0.12);
+      color: var(--teal-dark);
+      flex-shrink: 0;
+    }
+    @media (prefers-color-scheme: dark) {
+      .signature-icon { color: #7fd4d6; background: rgba(0, 130, 134, 0.22); }
+    }
+    .signature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 36rem;
+    }
+    .signature-phone {
+      justify-self: center;
+      width: min(180px, 52vw);
+      background: #0b1528;
+      border-radius: 24px;
+      padding: 8px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin: 0;
+    }
+    .signature-phone img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      background: #fff;
+    }
   </style>
 </head>
 <body>
@@ -492,6 +577,114 @@
         </p>
       </section>
 
+      <section aria-labelledby="different-title" id="what-makes-nutrava-different">
+        <div class="section-head">
+          <h2 id="different-title"><span class="en">What makes Nutrava different</span><span class="fr">Ce qui distingue Nutrava</span></h2>
+          <p class="en">Built for thalis, festivals, hand portions, and honest estimates — not another generic calorie tracker.</p>
+          <p class="fr">Conçu pour les thalis, les fêtes, les portions à la main et des estimations honnêtes — pas un autre compteur de calories générique.</p>
+        </div>
+        <ul class="signatures">
+          <li class="signature">
+            <div class="signature-copy">
+              <div class="signature-top">
+                <span class="signature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M7 9h.01M17 9h.01M8 15h.01M16 15h.01"/></svg>
+                </span>
+                <h3 class="en">Thali &amp; plate builder</h3>
+                <h3 class="fr">Générateur de thali et d’assiette</h3>
+              </div>
+              <p class="en">North and South Indian thalis, Kerala sadya, Tamil, Karnataka and Andhra meals, plus Canadian/Québec and US plates.</p>
+              <p class="fr">Thalis du Nord et du Sud de l’Inde, sadya du Kerala, repas tamouls, karnataka et andhra, plus assiettes canadiennes/québécoises et américaines.</p>
+            </div>
+            <figure class="signature-phone">
+              <img class="en" src="assets/sig-en-plate.webp" width="440" height="956" loading="lazy" alt="Nutrava plate builder with a Kerala sadya template and hand portions" />
+              <img class="fr" src="assets/sig-fr-plate.webp" width="440" height="956" loading="lazy" alt="Générateur d’assiette Nutrava avec un modèle de sadya du Kerala et des portions à la main" />
+            </figure>
+          </li>
+          <li class="signature">
+            <div class="signature-copy">
+              <div class="signature-top">
+                <span class="signature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8l1 3H7l1-3z"/><path d="M6 7h12v3a6 6 0 0 1-12 0V7z"/><path d="M12 16v4M9 20h6"/></svg>
+                </span>
+                <h3 class="en">Festival &amp; fasting mode</h3>
+                <h3 class="fr">Mode fêtes et jeûne</h3>
+              </div>
+              <p class="en">Opt-in support for Navratri, Ekadashi, Pradosham, Varalakshmi Vratam, Karva Chauth, Ramadan, Lent, and Paryushan.</p>
+              <p class="fr">Prise en charge optionnelle de Navratri, Ekadashi, Pradosham, Varalakshmi Vratam, Karva Chauth, du Ramadan, du Carême et de Paryushan.</p>
+            </div>
+            <figure class="signature-phone">
+              <img class="en" src="assets/sig-en-festival.webp" width="440" height="956" loading="lazy" alt="Nutrava festival and fasting mode with opt-in observances" />
+              <img class="fr" src="assets/sig-fr-festival.webp" width="440" height="956" loading="lazy" alt="Mode fêtes et jeûne Nutrava avec observances optionnelles" />
+            </figure>
+          </li>
+          <li class="signature">
+            <div class="signature-copy">
+              <div class="signature-top">
+                <span class="signature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 11c2-4 8-4 10 0"/><path d="M5 14c3 4 11 4 14 0"/><path d="M9 8h6"/></svg>
+                </span>
+                <h3 class="en">Hand &amp; household portions</h3>
+                <h3 class="fr">Portions à la main et maison</h3>
+              </div>
+              <p class="en">Palm, fist, katori, roti, idli count, ladle — no scale needed.</p>
+              <p class="fr">Paume, poing, katori, roti, nombre d’idlis, louche — sans balance.</p>
+            </div>
+            <figure class="signature-phone">
+              <img class="en" src="assets/sig-en-hand.webp" width="440" height="956" loading="lazy" alt="Nutrava hand and household portion pickers including palm, fist, and katori" />
+              <img class="fr" src="assets/sig-fr-hand.webp" width="440" height="956" loading="lazy" alt="Sélecteurs de portions à la main et maison Nutrava, dont paume, poing et katori" />
+            </figure>
+          </li>
+          <li class="signature">
+            <div class="signature-copy">
+              <div class="signature-top">
+                <span class="signature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 5-3 8-7 9-4-1-7-4-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+                </span>
+                <h3 class="en">Honest numbers</h3>
+                <h3 class="fr">Chiffres honnêtes</h3>
+              </div>
+              <p class="en">Every value shows its source and a confidence badge — including sample estimates when that’s what you have.</p>
+              <p class="fr">Chaque valeur affiche sa source et un badge de confiance — y compris les estimations d’exemple quand c’est ce dont vous disposez.</p>
+            </div>
+            <figure class="signature-phone">
+              <img class="en" src="assets/sig-en-honest.webp" width="440" height="956" loading="lazy" alt="Nutrava honest numbers showing source labels and confidence badges" />
+              <img class="fr" src="assets/sig-fr-honest.webp" width="440" height="956" loading="lazy" alt="Chiffres honnêtes Nutrava avec libellés de source et badges de confiance" />
+            </figure>
+          </li>
+          <li class="signature">
+            <div class="signature-copy">
+              <div class="signature-top">
+                <span class="signature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a7 7 0 0 1 7 7c0 4-3 7-7 11-4-4-7-7-7-11a7 7 0 0 1 7-7z"/><path d="M9.5 10.5l2 2 3.5-3.5"/></svg>
+                </span>
+                <h3 class="en">Privacy receipt</h3>
+                <h3 class="fr">Reçu de confidentialité</h3>
+              </div>
+              <p class="en">Proof that Nutrava is 100% offline, with one-tap delete-all when you want a clean slate.</p>
+              <p class="fr">La preuve que Nutrava est 100 % hors ligne, avec une suppression totale en un geste pour tout effacer.</p>
+            </div>
+            <figure class="signature-phone">
+              <img class="en" src="assets/sig-en-privacy.webp" width="440" height="956" loading="lazy" alt="Nutrava privacy receipt confirming offline storage and one-tap delete all" />
+              <img class="fr" src="assets/sig-fr-privacy.webp" width="440" height="956" loading="lazy" alt="Reçu de confidentialité Nutrava confirmant le stockage hors ligne et la suppression totale en un geste" />
+            </figure>
+          </li>
+          <li class="signature text-only">
+            <div class="signature-copy">
+              <div class="signature-top">
+                <span class="signature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+                </span>
+                <h3 class="en">Built for iPhone</h3>
+                <h3 class="fr">Conçu pour iPhone</h3>
+              </div>
+              <p class="en">Siri &amp; Shortcuts in English and French, Home Screen widgets, a Dynamic Island timer, and Spotlight search.</p>
+              <p class="fr">Siri et Raccourcis en anglais et en français, widgets d’écran d’accueil, minuteur Dynamic Island et recherche Spotlight.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
       <section aria-labelledby="features-title">
         <div class="section-head">
           <h2 id="features-title"><span class="en">What Nutrava includes</span><span class="fr">Ce que Nutrava offre</span></h2>
@@ -505,8 +698,8 @@
             </div>
             <h3 class="en">Log food your way</h3>
             <h3 class="fr">Notez vos repas à votre façon</h3>
-            <p class="en">Search, barcode, meal photo, or on-device voice. Everything is processed on your iPhone.</p>
-            <p class="fr">Recherche, code-barres, photo de repas ou voix sur l’appareil. Tout est traité sur votre iPhone.</p>
+            <p class="en">Search, barcode, meal photo, or on-device voice — from idli, dosa, sambar, rasam, and pongal to everyday Canadian and US foods. Everything is processed on your iPhone.</p>
+            <p class="fr">Recherche, code-barres, photo de repas ou voix sur l’appareil — de l’idli, du dosa, du sambar, du rasam et du pongal aux aliments courants du Canada et des É.-U. Tout est traité sur votre iPhone.</p>
           </article>
           <article class="feature">
             <div class="icon" aria-hidden="true">
@@ -514,8 +707,8 @@
             </div>
             <h3 class="en">Regional food data</h3>
             <h3 class="fr">Données alimentaires régionales</h3>
-            <p class="en">Bundled offline catalogues for Canada, the US, and India (USDA, Health Canada CNF, IFCT for India), with vegetarian, eggetarian, vegan, and Jain filters.</p>
-            <p class="fr">Catalogues hors ligne pour le Canada, les É.-U. et l’Inde (USDA, FNC de Santé Canada, IFCT pour l’Inde), avec filtres végétarien, ovo-végétarien, végane et jaïn.</p>
+            <p class="en">Bundled offline catalogues for Canada, the US, and India (USDA, Health Canada CNF, IFCT for India), including South Indian staples, with vegetarian, eggetarian, vegan, and Jain filters. Values may be sample estimates and show their source.</p>
+            <p class="fr">Catalogues hors ligne pour le Canada, les É.-U. et l’Inde (USDA, FNC de Santé Canada, IFCT pour l’Inde), y compris les classiques du Sud de l’Inde, avec filtres végétarien, ovo-végétarien, végane et jaïn. Les valeurs peuvent être des estimations d’exemple et affichent leur source.</p>
           </article>
           <article class="feature">
             <div class="icon" aria-hidden="true">
@@ -590,8 +783,8 @@
                 <h3 class="en">Log food your way</h3>
                 <h3 class="fr">Notez vos repas à votre façon</h3>
               </div>
-              <p class="en">Search, barcode, photo, or on-device voice — processed on this iPhone.</p>
-              <p class="fr">Recherche, code-barres, photo ou voix sur l’appareil — traité sur cet iPhone.</p>
+              <p class="en">Search, barcode, photo, or on-device voice — including idli, dosa, sambar, rasam, pongal, and more — processed on this iPhone.</p>
+              <p class="fr">Recherche, code-barres, photo ou voix sur l’appareil — y compris idli, dosa, sambar, rasam, pongal et plus — traité sur cet iPhone.</p>
             </div>
             <figure class="step-phone">
               <img src="assets/shot-add-food.webp" width="410" height="841" loading="eager" alt="Nutrava Add Food screen with search, barcode, photo, and voice" />
